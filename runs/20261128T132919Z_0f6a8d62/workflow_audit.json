@@ -1,0 +1,23 @@
+{
+  "workflow_audit_status": "PASS",
+  "candidate_execution_status": "PARTIAL_WITH_RECORDED_FAILURES",
+  "checks": {
+    "dataset_loaded_and_fingerprinted": true,
+    "pre_registration_saved_before_results": true,
+    "control_completed": true,
+    "at_least_one_treatment_executed": true,
+    "selection_trace_nonempty": true,
+    "lineage_covers_all_treatment_attempts": true,
+    "external_llm_calls_zero": true,
+    "ggt_checkpoint_weights_not_retrained": true,
+    "all_attempts_recorded": true,
+    "failed_attempts_are_recorded": true
+  },
+  "interpretation": "PASS means the non-vacuous workflow executed and recorded evidence; it does not establish a scientific discovery or validate GGT-guided ranking.",
+  "completed_experiments": 5,
+  "attempted_treatments": 5,
+  "failed_treatments": 1,
+  "cycles_completed": 5,
+  "scientific_claim_established": false,
+  "demo_dataset_only": true
+}

@@ -1,0 +1,4 @@
+# Only needed to USE the frozen GGT checkpoints as the experiment-ranking prior (or to read the training reference)
+torch>=2.1
+tokenizers>=0.15      # optional: tokenizer.json next to the checkpoints
+datasets>=2.18        # only for training/kaggle_training_reference.py

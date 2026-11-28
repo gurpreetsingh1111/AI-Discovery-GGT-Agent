@@ -1,0 +1,76 @@
+{
+  "H_SCALE": {
+    "hypothesis_id": "H_SCALE",
+    "description": "Scaling numeric features changes utility of the linear model relative to the pre-registered scaled control.",
+    "status": "experiment_failed",
+    "mean_paired_delta": null,
+    "paired_delta_ci95_fold_level": null,
+    "p_value_exploratory_only": null,
+    "directional_positive_fraction": null,
+    "evidence_experiment_ids": []
+  },
+  "H_FEATURE_SELECTION": {
+    "hypothesis_id": "H_FEATURE_SELECTION",
+    "description": "Selecting the top half of transformed features improves or preserves validation utility relative to the scaled control.",
+    "status": "inconclusive",
+    "mean_paired_delta": -0.028541208491257616,
+    "paired_delta_ci95_fold_level": [
+      -0.04012084546029334,
+      -0.016961571522221892
+    ],
+    "p_value_exploratory_only": 0.00011497073968619678,
+    "directional_positive_fraction": 0.0,
+    "evidence_experiment_ids": [
+      "feature_select_linear"
+    ],
+    "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+  },
+  "H_NONLINEAR": {
+    "hypothesis_id": "H_NONLINEAR",
+    "description": "A random-forest model improves validation utility relative to the scaled linear control.",
+    "status": "inconclusive",
+    "mean_paired_delta": -0.017176313696130294,
+    "paired_delta_ci95_fold_level": [
+      -0.029651895032990646,
+      -0.004700732359269943
+    ],
+    "p_value_exploratory_only": 0.010484888353978048,
+    "directional_positive_fraction": 0.2,
+    "evidence_experiment_ids": [
+      "random_forest"
+    ],
+    "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+  },
+  "H_EXTRA_TREES": {
+    "hypothesis_id": "H_EXTRA_TREES",
+    "description": "An ExtraTrees model improves validation utility relative to the scaled linear control.",
+    "status": "inconclusive",
+    "mean_paired_delta": -0.013559240888916631,
+    "paired_delta_ci95_fold_level": [
+      -0.02261115042637769,
+      -0.004507331351455573
+    ],
+    "p_value_exploratory_only": 0.006259558872988765,
+    "directional_positive_fraction": 0.2,
+    "evidence_experiment_ids": [
+      "extra_trees"
+    ],
+    "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+  },
+  "H_CLASS_BALANCE": {
+    "hypothesis_id": "H_CLASS_BALANCE",
+    "description": "Given observed class ratio 0.594, class-weight balancing changes balanced accuracy relative to the unweighted linear control.",
+    "status": "inconclusive",
+    "mean_paired_delta": -0.0009131230102406018,
+    "paired_delta_ci95_fold_level": [
+      -0.006060275662383388,
+      0.0042340296419021844
+    ],
+    "p_value_exploratory_only": 0.7092904965143724,
+    "directional_positive_fraction": 0.3333333333333333,
+    "evidence_experiment_ids": [
+      "linear_balanced"
+    ],
+    "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+  }
+}

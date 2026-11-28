@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ subtitle }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d5efc'/%3E%3Cpath d='M8 21c4-1 5-9 8-9s4 8 8 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/dashboard.css?v={{ version }}">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M7 21c4.2-1.2 5.2-10 9-10s4.8 8.8 9 10" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="16" cy="11" r="1.9" fill="#fff"/></svg>
+    <div>
+      <h1>{{ title }}</h1>
+      <p>{{ subtitle }}</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="select-wrap" title="Choose a finished run">
+      <span class="sr">Run</span>
+      <select id="runSelect" aria-label="Select run"></select>
+    </label>
+    <button class="btn primary" id="btnNewRun" type="button">＋ New run</button>
+    <a class="btn ghost" href="/api/docs" target="_blank" rel="noopener">API docs</a>
+    <button class="btn icon" id="btnTheme" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="honesty" class="chips" aria-label="Integrity summary"></section>
+
+  <section id="kpis" class="kpis" aria-label="Key figures"></section>
+
+  <div id="emptyState" class="card empty" hidden>
+    <h2>No runs yet</h2>
+    <p>Start a run on the bundled demo dataset (or upload your own CSV) to populate the dashboard.</p>
+    <button class="btn primary" id="btnEmptyRun" type="button">Start a demo run</button>
+  </div>
+
+  <div id="grid" class="grid">
+    <article class="card span-6">
+      <header class="card-h"><h2>Repeated-CV utility</h2><span class="muted" id="metricName"></span></header>
+      <div id="chartScores" class="plot"></div>
+      <p class="foot">Dot = mean, whisker = ±1 SD over the shared CV folds. Higher is better. Axis is zoomed, not zero-based.</p>
+    </article>
+
+    <article class="card span-6">
+      <header class="card-h"><h2>Paired difference vs control</h2><span class="muted">exploratory fold-level 95% CI</span></header>
+      <div id="chartForest" class="plot"></div>
+      <p class="foot">Shaded band = pre-registered minimum meaningful effect. Intervals overlapping 0 are <em>inconclusive</em>. Repeated-CV folds are dependent: descriptive, not confirmatory.</p>
+    </article>
+
+    <article class="card span-7">
+      <header class="card-h"><h2>Fold-level scores</h2><span class="muted">every CV score that entered the evidence</span></header>
+      <div class="canvas-box"><canvas id="chartFolds"></canvas></div>
+    </article>
+
+    <article class="card span-5">
+      <header class="card-h"><h2>Workflow audit</h2><span id="auditPill"></span></header>
+      <div class="audit">
+        <div id="auditRing" class="ring"></div>
+        <ul id="auditList" class="checks"></ul>
+      </div>
+      <p class="foot" id="auditNote"></p>
+    </article>
+
+    <article class="card span-7">
+      <header class="card-h"><h2>Agent selection trace</h2><span class="muted">decision recorded <em>before</em> each run</span></header>
+      <ol id="trace" class="trace"></ol>
+    </article>
+
+    <article class="card span-5">
+      <header class="card-h"><h2>Hypotheses &amp; evidence</h2></header>
+      <div id="hypos" class="hypos"></div>
+    </article>
+
+    <article class="card span-12">
+      <header class="card-h"><h2>Experiments</h2><span class="muted">click a row for the deterministic write-up</span></header>
+      <div class="table-scroll"><table id="expTable" class="tbl"></table></div>
+      <div id="explainBox" class="explain" hidden></div>
+    </article>
+
+    <article class="card span-4">
+      <header class="card-h"><h2>GGT checkpoints</h2><span id="ggtPill"></span></header>
+      <div id="ckpts" class="ckpts"></div>
+      <p class="foot" id="ckptNote"></p>
+    </article>
+
+    <article class="card span-4">
+      <header class="card-h"><h2>Pre-registration</h2></header>
+      <dl id="prereg" class="kv"></dl>
+      <div id="downloads" class="dl"></div>
+    </article>
+
+    <article class="card span-4">
+      <header class="card-h"><h2>Ask the agent</h2><span class="muted">templates, not an LLM</span></header>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="askForm" class="ask" autocomplete="off">
+        <input id="askInput" type="text" maxlength="300" placeholder="summary · best model · audit · explain random_forest" aria-label="Question">
+        <button class="btn primary" type="submit">Ask</button>
+      </form>
+      <div class="suggest" id="suggest"></div>
+    </article>
+
+    <article class="card span-12 about">
+      <header class="card-h"><h2>About this project</h2></header>
+      <div id="about" class="about-grid"></div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>GGT-AES · LLM-free discovery scientist · <span id="ver">v{{ version }}</span></span>
+  <span class="muted">Every number on this page is read from files written by a real run in <code>runs/</code>.</span>
+</footer>
+
+<!-- New-run dialog -->
+<dialog id="runDialog" class="dialog">
+  <form method="dialog" id="runForm" class="dlg-body">
+    <header class="dlg-h"><h2>Start a new run</h2><button class="btn icon" value="cancel" type="submit" aria-label="Close">✕</button></header>
+
+    <div class="seg" role="tablist" aria-label="Data source">
+      <button type="button" role="tab" class="seg-b active" data-src="demo" aria-selected="true">Bundled demo</button>
+      <button type="button" role="tab" class="seg-b" data-src="upload" aria-selected="false">Upload CSV</button>
+    </div>
+
+    <p class="hint" id="srcHintDemo">Breast Cancer Wisconsin (sklearn). A <strong>mechanics smoke-test only</strong> — not scientific evidence.</p>
+
+    <div id="uploadBox" hidden>
+      <label class="drop" id="dropZone">
+        <input type="file" id="fileInput" accept=".csv" hidden>
+        <span id="dropText">Drop a .csv here or click to choose (max 200 MB)</span>
+      </label>
+      <label class="field">Target column
+        <select id="targetSelect" disabled></select>
+      </label>
+    </div>
+
+    <div class="fields">
+      <label class="field">Task
+        <select id="fTask"><option value="auto">auto-detect</option><option value="classification">classification</option><option value="regression">regression</option></select>
+      </label>
+      <label class="field">CV repeats <input id="fRepeats" type="number" min="1" max="10" value="3"></label>
+      <label class="field">Treatments <input id="fMaxExp" type="number" min="1" max="6" value="5"></label>
+      <label class="field">Max rows <input id="fMaxRows" type="number" min="20" max="200000" value="5000"></label>
+      <label class="field">Seed <input id="fSeed" type="number" min="0" value="42"></label>
+      <label class="field">Label <input id="fLabel" type="text" maxlength="80" placeholder="optional"></label>
+    </div>
+
+    <label class="toggle"><input type="checkbox" id="fGgt" checked> <span>Use frozen GGT ranking <em class="muted">(falls back automatically if checkpoints are missing)</em></span></label>
+
+    <div id="runProgress" class="progress" hidden>
+      <div class="bar"><i id="barFill"></i></div>
+      <p id="progressText" class="muted"></p>
+    </div>
+    <p id="runError" class="error" hidden></p>
+
+    <footer class="dlg-f">
+      <button class="btn ghost" value="cancel" type="submit">Close</button>
+      <button class="btn primary" id="btnStart" type="button">Start run</button>
+    </footer>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/js/app.js?v={{ version }}"></script>
+</body>
+</html>

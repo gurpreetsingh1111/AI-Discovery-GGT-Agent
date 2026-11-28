@@ -1,0 +1,644 @@
+{
+  "project": "LLM-Free AI Discovery Scientist Agent",
+  "run_id": "20261128T132919Z_0f6a8d62",
+  "created_at_utc": "2026-11-28T13:29:27.457642+00:00",
+  "dataset_profile": {
+    "source": {
+      "kind": "bundled_sklearn_demo",
+      "name": "Breast Cancer Wisconsin (Diagnostic) dataset",
+      "demo_only": true,
+      "note": "Offline mechanics smoke-test only; not evidence for a broad scientific claim."
+    },
+    "task_type": "classification",
+    "target_column": "target",
+    "original_shape_rows_columns": [
+      569,
+      31
+    ],
+    "usable_rows": 569,
+    "usable_features": 30,
+    "numeric_features": 30,
+    "categorical_features": 0,
+    "missing_target_rows_removed": 0,
+    "feature_missing_values": 0,
+    "numeric_feature_missing_values": 0,
+    "feature_missing_fraction": 0.0,
+    "feature_missing_by_column": {},
+    "all_null_features_removed": [],
+    "target_echo_features_removed": [],
+    "high_cardinality_text_features_excluded": [],
+    "duplicate_feature_rows": 0,
+    "sampled_for_compute_budget": false,
+    "rows_before_sampling": 569,
+    "max_rows_cap": 5000,
+    "target_missing_values_after_cleaning": 0,
+    "class_counts": {
+      "1": 357,
+      "0": 212
+    },
+    "minority_to_majority_ratio": 0.5938375350140056,
+    "dataset_fingerprint_sha256": "0f6a8d62c31ce0c78703c1bc6e13f2053d424d29ad482f940178ae064652e5ea"
+  },
+  "pre_registration": {
+    "protocol_version": "llm_free_discovery_v1",
+    "registered_at_utc": "2026-11-28T13:29:19.990613+00:00",
+    "dataset_fingerprint_sha256": "0f6a8d62c31ce0c78703c1bc6e13f2053d424d29ad482f940178ae064652e5ea",
+    "dataset_source": {
+      "kind": "bundled_sklearn_demo",
+      "name": "Breast Cancer Wisconsin (Diagnostic) dataset",
+      "demo_only": true,
+      "note": "Offline mechanics smoke-test only; not evidence for a broad scientific claim."
+    },
+    "task_type": "classification",
+    "target_column": "target",
+    "data_preprocessing_policy": {
+      "drop_rows_missing_target": true,
+      "drop_exact_duplicate_of_target_feature": true,
+      "drop_all_null_features": true,
+      "exclude_near_unique_free_text_features": true,
+      "numeric_imputation": "median within each CV training fold",
+      "categorical_imputation": "most_frequent within each CV training fold",
+      "categorical_encoding": "OneHotEncoder(handle_unknown='ignore') inside pipeline",
+      "max_rows_cap": 5000,
+      "actual_rows_after_sampling": 569,
+      "sampled_for_compute_budget": false
+    },
+    "primary_metric": "balanced_accuracy",
+    "metric_direction": "higher_is_better",
+    "control_experiment_id": "linear_scaled",
+    "candidate_experiments": [
+      {
+        "experiment_id": "linear_unscaled",
+        "hypothesis_id": "H_SCALE",
+        "config_name": "linear_unscaled",
+        "reason": "Dataset has 30 numeric features; test whether omitting scaling changes linear-model utility.",
+        "requires_training": true
+      },
+      {
+        "experiment_id": "feature_select_linear",
+        "hypothesis_id": "H_FEATURE_SELECTION",
+        "config_name": "feature_select_linear",
+        "reason": "Dataset has 30 predictors; test whether selecting half the transformed features preserves/improves utility.",
+        "requires_training": true
+      },
+      {
+        "experiment_id": "random_forest",
+        "hypothesis_id": "H_NONLINEAR",
+        "config_name": "random_forest",
+        "reason": "Test whether a nonlinear bagged tree model improves utility over the scaled linear control.",
+        "requires_training": true
+      },
+      {
+        "experiment_id": "extra_trees",
+        "hypothesis_id": "H_EXTRA_TREES",
+        "config_name": "extra_trees",
+        "reason": "Test an extremely randomized tree ensemble against the same control and splits.",
+        "requires_training": true
+      },
+      {
+        "experiment_id": "linear_balanced",
+        "hypothesis_id": "H_CLASS_BALANCE",
+        "config_name": "linear_balanced",
+        "reason": "Observed minority/majority ratio=0.594; test whether class weighting improves balanced accuracy.",
+        "requires_training": true
+      }
+    ],
+    "selection_budget_max_treatments": 5,
+    "cv": {
+      "design": "repeated_stratified_kfold",
+      "n_splits_per_repeat": 5,
+      "n_repeats": 3,
+      "n_score_pairs": 15,
+      "seed": 42,
+      "shared_splits_for_all_models": true
+    },
+    "minimum_meaningful_effect": 0.02,
+    "selection_policy": "uncertainty_entropy heuristic + optional frozen five-checkpoint GGT affinity; no formal EIG claim",
+    "multiple_comparison_correction": "Benjamini-Hochberg across available treatment p-values; still exploratory because CV folds are dependent",
+    "power_analysis_status": "NOT_RUN_FOR_CONFIRMATORY_CLAIM; this run is a pilot workflow, not a powered scientific result",
+    "ggt_ranker_requested": false,
+    "ggt_ranker_checkpoint_paths": {},
+    "external_llm_used": false,
+    "llm_calls": 0,
+    "gGT_retrained": false,
+    "confirmatory_claim_allowed": false,
+    "interpretation_limit": "Exploratory workflow demonstration. Independent dataset-level confirmation/replication is required for scientific claims.",
+    "protocol_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+  },
+  "hypotheses": {
+    "H_SCALE": {
+      "hypothesis_id": "H_SCALE",
+      "description": "Scaling numeric features changes utility of the linear model relative to the pre-registered scaled control.",
+      "status": "experiment_failed",
+      "mean_paired_delta": null,
+      "paired_delta_ci95_fold_level": null,
+      "p_value_exploratory_only": null,
+      "directional_positive_fraction": null,
+      "evidence_experiment_ids": []
+    },
+    "H_FEATURE_SELECTION": {
+      "hypothesis_id": "H_FEATURE_SELECTION",
+      "description": "Selecting the top half of transformed features improves or preserves validation utility relative to the scaled control.",
+      "status": "inconclusive",
+      "mean_paired_delta": -0.028541208491257616,
+      "paired_delta_ci95_fold_level": [
+        -0.04012084546029334,
+        -0.016961571522221892
+      ],
+      "p_value_exploratory_only": 0.00011497073968619678,
+      "directional_positive_fraction": 0.0,
+      "evidence_experiment_ids": [
+        "feature_select_linear"
+      ],
+      "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+    },
+    "H_NONLINEAR": {
+      "hypothesis_id": "H_NONLINEAR",
+      "description": "A random-forest model improves validation utility relative to the scaled linear control.",
+      "status": "inconclusive",
+      "mean_paired_delta": -0.017176313696130294,
+      "paired_delta_ci95_fold_level": [
+        -0.029651895032990646,
+        -0.004700732359269943
+      ],
+      "p_value_exploratory_only": 0.010484888353978048,
+      "directional_positive_fraction": 0.2,
+      "evidence_experiment_ids": [
+        "random_forest"
+      ],
+      "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+    },
+    "H_EXTRA_TREES": {
+      "hypothesis_id": "H_EXTRA_TREES",
+      "description": "An ExtraTrees model improves validation utility relative to the scaled linear control.",
+      "status": "inconclusive",
+      "mean_paired_delta": -0.013559240888916631,
+      "paired_delta_ci95_fold_level": [
+        -0.02261115042637769,
+        -0.004507331351455573
+      ],
+      "p_value_exploratory_only": 0.006259558872988765,
+      "directional_positive_fraction": 0.2,
+      "evidence_experiment_ids": [
+        "extra_trees"
+      ],
+      "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+    },
+    "H_CLASS_BALANCE": {
+      "hypothesis_id": "H_CLASS_BALANCE",
+      "description": "Given observed class ratio 0.594, class-weight balancing changes balanced accuracy relative to the unweighted linear control.",
+      "status": "inconclusive",
+      "mean_paired_delta": -0.0009131230102406018,
+      "paired_delta_ci95_fold_level": [
+        -0.006060275662383388,
+        0.0042340296419021844
+      ],
+      "p_value_exploratory_only": 0.7092904965143724,
+      "directional_positive_fraction": 0.3333333333333333,
+      "evidence_experiment_ids": [
+        "linear_balanced"
+      ],
+      "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+    }
+  },
+  "control_experiment": {
+    "experiment_id": "linear_scaled",
+    "success": true,
+    "status": "completed",
+    "primary_metric": "balanced_accuracy",
+    "fold_scores": [
+      0.9742875859810023,
+      0.9302325581395349,
+      0.9523809523809523,
+      0.9930555555555556,
+      0.9880952380952381,
+      0.981329839502129,
+      0.9883720930232558,
+      0.9692460317460317,
+      0.9692460317460317,
+      0.9572434607645876,
+      0.9767441860465116,
+      0.981329839502129,
+      0.9811507936507937,
+      0.9761904761904762,
+      0.9453386988598256
+    ],
+    "mean_score": 0.9709495560789371,
+    "std_score": 0.01758691004471536,
+    "n_cv_scores": 15,
+    "elapsed_seconds": 0.1702136993408203,
+    "model_family": "linear_scaled",
+    "role": "control",
+    "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+  },
+  "experiment_results": [
+    {
+      "experiment_id": "linear_scaled",
+      "success": true,
+      "status": "completed",
+      "primary_metric": "balanced_accuracy",
+      "fold_scores": [
+        0.9742875859810023,
+        0.9302325581395349,
+        0.9523809523809523,
+        0.9930555555555556,
+        0.9880952380952381,
+        0.981329839502129,
+        0.9883720930232558,
+        0.9692460317460317,
+        0.9692460317460317,
+        0.9572434607645876,
+        0.9767441860465116,
+        0.981329839502129,
+        0.9811507936507937,
+        0.9761904761904762,
+        0.9453386988598256
+      ],
+      "mean_score": 0.9709495560789371,
+      "std_score": 0.01758691004471536,
+      "n_cv_scores": 15,
+      "elapsed_seconds": 0.1702136993408203,
+      "model_family": "linear_scaled",
+      "role": "control",
+      "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+    },
+    {
+      "experiment_id": "extra_trees",
+      "success": true,
+      "status": "completed",
+      "primary_metric": "balanced_accuracy",
+      "fold_scores": [
+        0.9742875859810023,
+        0.9348182115951523,
+        0.933531746031746,
+        0.9583333333333333,
+        0.9691482226693494,
+        0.9697019325253848,
+        0.9510317720275139,
+        0.9573412698412699,
+        0.9454365079365079,
+        0.9691482226693494,
+        0.9348182115951523,
+        0.9697019325253848,
+        0.9742063492063492,
+        0.9642857142857143,
+        0.9550637156270958
+      ],
+      "mean_score": 0.9573903151900204,
+      "std_score": 0.014573342310020616,
+      "n_cv_scores": 15,
+      "elapsed_seconds": 1.4707973003387451,
+      "model_family": "extra_trees",
+      "role": "treatment",
+      "selected_hypothesis_id": "H_EXTRA_TREES",
+      "selection_score": 1.0,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "paired_vs_control": {
+        "mean_paired_delta": -0.013559240888916631,
+        "paired_delta_ci95_fold_level": [
+          -0.02261115042637769,
+          -0.004507331351455573
+        ],
+        "paired_delta_sd": 0.01634563245261354,
+        "cohens_dz_descriptive": -0.8295329610662213,
+        "p_value_exploratory_only": 0.006259558872988765,
+        "directional_positive_fraction": 0.2,
+        "minimum_meaningful_effect_pre_registered": 0.02,
+        "status": "inconclusive",
+        "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+      }
+    },
+    {
+      "experiment_id": "feature_select_linear",
+      "success": true,
+      "status": "completed",
+      "primary_metric": "balanced_accuracy",
+      "fold_scores": [
+        0.9742875859810023,
+        0.9207337045528987,
+        0.9265873015873016,
+        0.9345238095238095,
+        0.9523809523809523,
+        0.9672453324598755,
+        0.9510317720275139,
+        0.9176587301587302,
+        0.9454365079365079,
+        0.926391683433937,
+        0.9277759580740256,
+        0.9788732394366197,
+        0.9811507936507937,
+        0.9126984126984127,
+        0.9193494299128102
+      ],
+      "mean_score": 0.9424083475876796,
+      "std_score": 0.023794736201617508,
+      "n_cv_scores": 15,
+      "elapsed_seconds": 0.1970987319946289,
+      "model_family": "feature_select_linear",
+      "role": "treatment",
+      "selected_hypothesis_id": "H_FEATURE_SELECTION",
+      "selection_score": 1.0,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "paired_vs_control": {
+        "mean_paired_delta": -0.028541208491257616,
+        "paired_delta_ci95_fold_level": [
+          -0.04012084546029334,
+          -0.016961571522221892
+        ],
+        "paired_delta_sd": 0.020910117257274687,
+        "cohens_dz_descriptive": -1.3649473190461452,
+        "p_value_exploratory_only": 0.00011497073968619678,
+        "directional_positive_fraction": 0.0,
+        "minimum_meaningful_effect_pre_registered": 0.02,
+        "status": "inconclusive",
+        "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+      }
+    },
+    {
+      "experiment_id": "linear_balanced",
+      "success": true,
+      "status": "completed",
+      "primary_metric": "balanced_accuracy",
+      "fold_scores": [
+        0.9672453324598755,
+        0.9464461185718964,
+        0.9573412698412699,
+        0.9861111111111112,
+        0.9880952380952381,
+        0.9859154929577465,
+        0.9742875859810023,
+        0.9692460317460317,
+        0.9623015873015872,
+        0.9691482226693494,
+        0.9883720930232558,
+        0.9742875859810023,
+        0.9672619047619048,
+        0.9761904761904762,
+        0.9382964453386988
+      ],
+      "mean_score": 0.9700364330686964,
+      "std_score": 0.014756839093557302,
+      "n_cv_scores": 15,
+      "elapsed_seconds": 0.1967618465423584,
+      "model_family": "linear_balanced",
+      "role": "treatment",
+      "selected_hypothesis_id": "H_CLASS_BALANCE",
+      "selection_score": 1.0,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "paired_vs_control": {
+        "mean_paired_delta": -0.0009131230102406018,
+        "paired_delta_ci95_fold_level": [
+          -0.006060275662383388,
+          0.0042340296419021844
+        ],
+        "paired_delta_sd": 0.009294554378966905,
+        "cohens_dz_descriptive": -0.09824279605130418,
+        "p_value_exploratory_only": 0.7092904965143724,
+        "directional_positive_fraction": 0.3333333333333333,
+        "minimum_meaningful_effect_pre_registered": 0.02,
+        "status": "inconclusive",
+        "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+      }
+    },
+    {
+      "experiment_id": "linear_unscaled",
+      "success": false,
+      "status": "failed",
+      "role": "treatment",
+      "selected_hypothesis_id": "H_SCALE",
+      "error": "RuntimeError: Model did not converge in one or more CV fits: lbfgs failed to converge after 3000 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=3000).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression | lbfgs failed to converge after 3000 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=3000).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",
+      "elapsed_seconds": 3.3286969661712646
+    },
+    {
+      "experiment_id": "random_forest",
+      "success": true,
+      "status": "completed",
+      "primary_metric": "balanced_accuracy",
+      "fold_scores": [
+        0.9672453324598755,
+        0.9231903046184081,
+        0.933531746031746,
+        0.9464285714285714,
+        0.9691482226693494,
+        0.981329839502129,
+        0.9394038650507697,
+        0.9623015873015872,
+        0.9454365079365079,
+        0.9290744466800804,
+        0.9161480510972814,
+        0.9929577464788732,
+        1.0,
+        0.9523809523809523,
+        0.948021462105969
+      ],
+      "mean_score": 0.9537732423828066,
+      "std_score": 0.024868209760075005,
+      "n_cv_scores": 15,
+      "elapsed_seconds": 2.0919888019561768,
+      "model_family": "random_forest",
+      "role": "treatment",
+      "selected_hypothesis_id": "H_NONLINEAR",
+      "selection_score": 1.0,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "paired_vs_control": {
+        "mean_paired_delta": -0.017176313696130294,
+        "paired_delta_ci95_fold_level": [
+          -0.029651895032990646,
+          -0.004700732359269943
+        ],
+        "paired_delta_sd": 0.022527983330045694,
+        "cohens_dz_descriptive": -0.7624434661766707,
+        "p_value_exploratory_only": 0.010484888353978048,
+        "directional_positive_fraction": 0.2,
+        "minimum_meaningful_effect_pre_registered": 0.02,
+        "status": "inconclusive",
+        "interpretation_limit": "Exploratory repeated-CV fold-level interval/test; folds are dependent and this is not confirmatory scientific evidence."
+      }
+    }
+  ],
+  "selection_trace": [
+    {
+      "cycle": 1,
+      "selected_experiment_id": "extra_trees",
+      "selected_hypothesis_id": "H_EXTRA_TREES",
+      "selected_score": 1.0,
+      "ggt_affinity": null,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "ranking_at_decision": [
+        {
+          "experiment_id": "extra_trees",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "feature_select_linear",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "linear_balanced",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "linear_unscaled",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "random_forest",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        }
+      ],
+      "timestamp_utc": "2026-11-28T13:29:20.161828+00:00",
+      "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+    },
+    {
+      "cycle": 2,
+      "selected_experiment_id": "feature_select_linear",
+      "selected_hypothesis_id": "H_FEATURE_SELECTION",
+      "selected_score": 1.0,
+      "ggt_affinity": null,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "ranking_at_decision": [
+        {
+          "experiment_id": "feature_select_linear",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "linear_balanced",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "linear_unscaled",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "random_forest",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        }
+      ],
+      "timestamp_utc": "2026-11-28T13:29:21.634702+00:00",
+      "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+    },
+    {
+      "cycle": 3,
+      "selected_experiment_id": "linear_balanced",
+      "selected_hypothesis_id": "H_CLASS_BALANCE",
+      "selected_score": 1.0,
+      "ggt_affinity": null,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "ranking_at_decision": [
+        {
+          "experiment_id": "linear_balanced",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "linear_unscaled",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "random_forest",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        }
+      ],
+      "timestamp_utc": "2026-11-28T13:29:21.834016+00:00",
+      "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+    },
+    {
+      "cycle": 4,
+      "selected_experiment_id": "linear_unscaled",
+      "selected_hypothesis_id": "H_SCALE",
+      "selected_score": 1.0,
+      "ggt_affinity": null,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "ranking_at_decision": [
+        {
+          "experiment_id": "linear_unscaled",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        },
+        {
+          "experiment_id": "random_forest",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        }
+      ],
+      "timestamp_utc": "2026-11-28T13:29:22.033102+00:00",
+      "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+    },
+    {
+      "cycle": 5,
+      "selected_experiment_id": "random_forest",
+      "selected_hypothesis_id": "H_NONLINEAR",
+      "selected_score": 1.0,
+      "ggt_affinity": null,
+      "selector": "deterministic_uncertainty_entropy_fallback",
+      "ranking_at_decision": [
+        {
+          "experiment_id": "random_forest",
+          "score": 1.0,
+          "ggt_affinity": null,
+          "selector": "deterministic_uncertainty_entropy_fallback"
+        }
+      ],
+      "timestamp_utc": "2026-11-28T13:29:25.363266+00:00",
+      "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+    }
+  ],
+  "lineage_records": 6,
+  "cycles_completed": 5,
+  "llm_calls": 0,
+  "external_llm_used": false,
+  "ggt_ranker_used": false,
+  "ggt_ranker_role": "frozen candidate-ranking prior only; no text generation; not yet proven to improve selection",
+  "ggt_checkpoint_paths": {},
+  "gGT_retrained": false,
+  "workflow_audit": {
+    "workflow_audit_status": "PASS",
+    "candidate_execution_status": "PARTIAL_WITH_RECORDED_FAILURES",
+    "checks": {
+      "dataset_loaded_and_fingerprinted": true,
+      "pre_registration_saved_before_results": true,
+      "control_completed": true,
+      "at_least_one_treatment_executed": true,
+      "selection_trace_nonempty": true,
+      "lineage_covers_all_treatment_attempts": true,
+      "external_llm_calls_zero": true,
+      "ggt_checkpoint_weights_not_retrained": true,
+      "all_attempts_recorded": true,
+      "failed_attempts_are_recorded": true
+    },
+    "interpretation": "PASS means the non-vacuous workflow executed and recorded evidence; it does not establish a scientific discovery or validate GGT-guided ranking.",
+    "completed_experiments": 5,
+    "attempted_treatments": 5,
+    "failed_treatments": 1,
+    "cycles_completed": 5,
+    "scientific_claim_established": false,
+    "demo_dataset_only": true
+  },
+  "scientific_claim_status": "NOT_ESTABLISHED",
+  "required_next_validation": "Independent dataset-level replication, pre-registered minimum effect/sample size, and a calibrated selector ablation are needed before claiming discovery or GGT selection benefit."
+}

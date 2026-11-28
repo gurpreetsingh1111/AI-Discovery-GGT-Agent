@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "bundled_sklearn_demo",
+    "name": "Breast Cancer Wisconsin (Diagnostic) dataset",
+    "demo_only": true,
+    "note": "Offline mechanics smoke-test only; not evidence for a broad scientific claim."
+  },
+  "task_type": "classification",
+  "target_column": "target",
+  "original_shape_rows_columns": [
+    569,
+    31
+  ],
+  "usable_rows": 569,
+  "usable_features": 30,
+  "numeric_features": 30,
+  "categorical_features": 0,
+  "missing_target_rows_removed": 0,
+  "feature_missing_values": 0,
+  "numeric_feature_missing_values": 0,
+  "feature_missing_fraction": 0.0,
+  "feature_missing_by_column": {},
+  "all_null_features_removed": [],
+  "target_echo_features_removed": [],
+  "high_cardinality_text_features_excluded": [],
+  "duplicate_feature_rows": 0,
+  "sampled_for_compute_budget": false,
+  "rows_before_sampling": 569,
+  "max_rows_cap": 5000,
+  "target_missing_values_after_cleaning": 0,
+  "class_counts": {
+    "1": 357,
+    "0": 212
+  },
+  "minority_to_majority_ratio": 0.5938375350140056,
+  "dataset_fingerprint_sha256": "0f6a8d62c31ce0c78703c1bc6e13f2053d424d29ad482f940178ae064652e5ea"
+}

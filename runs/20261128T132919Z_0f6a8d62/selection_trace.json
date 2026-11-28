@@ -1,0 +1,152 @@
+[
+  {
+    "cycle": 1,
+    "selected_experiment_id": "extra_trees",
+    "selected_hypothesis_id": "H_EXTRA_TREES",
+    "selected_score": 1.0,
+    "ggt_affinity": null,
+    "selector": "deterministic_uncertainty_entropy_fallback",
+    "ranking_at_decision": [
+      {
+        "experiment_id": "extra_trees",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "feature_select_linear",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "linear_balanced",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "linear_unscaled",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "random_forest",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      }
+    ],
+    "timestamp_utc": "2026-11-28T13:29:20.161828+00:00",
+    "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+  },
+  {
+    "cycle": 2,
+    "selected_experiment_id": "feature_select_linear",
+    "selected_hypothesis_id": "H_FEATURE_SELECTION",
+    "selected_score": 1.0,
+    "ggt_affinity": null,
+    "selector": "deterministic_uncertainty_entropy_fallback",
+    "ranking_at_decision": [
+      {
+        "experiment_id": "feature_select_linear",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "linear_balanced",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "linear_unscaled",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "random_forest",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      }
+    ],
+    "timestamp_utc": "2026-11-28T13:29:21.634702+00:00",
+    "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+  },
+  {
+    "cycle": 3,
+    "selected_experiment_id": "linear_balanced",
+    "selected_hypothesis_id": "H_CLASS_BALANCE",
+    "selected_score": 1.0,
+    "ggt_affinity": null,
+    "selector": "deterministic_uncertainty_entropy_fallback",
+    "ranking_at_decision": [
+      {
+        "experiment_id": "linear_balanced",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "linear_unscaled",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "random_forest",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      }
+    ],
+    "timestamp_utc": "2026-11-28T13:29:21.834016+00:00",
+    "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+  },
+  {
+    "cycle": 4,
+    "selected_experiment_id": "linear_unscaled",
+    "selected_hypothesis_id": "H_SCALE",
+    "selected_score": 1.0,
+    "ggt_affinity": null,
+    "selector": "deterministic_uncertainty_entropy_fallback",
+    "ranking_at_decision": [
+      {
+        "experiment_id": "linear_unscaled",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      },
+      {
+        "experiment_id": "random_forest",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      }
+    ],
+    "timestamp_utc": "2026-11-28T13:29:22.033102+00:00",
+    "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+  },
+  {
+    "cycle": 5,
+    "selected_experiment_id": "random_forest",
+    "selected_hypothesis_id": "H_NONLINEAR",
+    "selected_score": 1.0,
+    "ggt_affinity": null,
+    "selector": "deterministic_uncertainty_entropy_fallback",
+    "ranking_at_decision": [
+      {
+        "experiment_id": "random_forest",
+        "score": 1.0,
+        "ggt_affinity": null,
+        "selector": "deterministic_uncertainty_entropy_fallback"
+      }
+    ],
+    "timestamp_utc": "2026-11-28T13:29:25.363266+00:00",
+    "pre_registration_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+  }
+]

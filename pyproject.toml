@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ggt-aes"
+version = "1.0.0"
+description = "LLM-free AI Discovery Scientist Agent guided by a frozen Gauge-Geometric Transformer, with a FastAPI dashboard"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110", "uvicorn>=0.27", "jinja2>=3.1", "pydantic>=2.5",
+  "numpy>=1.24", "pandas>=2.0", "scipy>=1.10", "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+ggt = ["torch>=2.1", "tokenizers>=0.15"]
+dev = ["pytest>=7.4", "httpx>=0.25"]
+
+[project.scripts]
+ggt-aes = "ggt_aes.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"ggt_aes.dashboard" = ["templates/*.html", "static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,86 @@
+{
+  "protocol_version": "llm_free_discovery_v1",
+  "registered_at_utc": "2026-11-28T13:29:19.990613+00:00",
+  "dataset_fingerprint_sha256": "0f6a8d62c31ce0c78703c1bc6e13f2053d424d29ad482f940178ae064652e5ea",
+  "dataset_source": {
+    "kind": "bundled_sklearn_demo",
+    "name": "Breast Cancer Wisconsin (Diagnostic) dataset",
+    "demo_only": true,
+    "note": "Offline mechanics smoke-test only; not evidence for a broad scientific claim."
+  },
+  "task_type": "classification",
+  "target_column": "target",
+  "data_preprocessing_policy": {
+    "drop_rows_missing_target": true,
+    "drop_exact_duplicate_of_target_feature": true,
+    "drop_all_null_features": true,
+    "exclude_near_unique_free_text_features": true,
+    "numeric_imputation": "median within each CV training fold",
+    "categorical_imputation": "most_frequent within each CV training fold",
+    "categorical_encoding": "OneHotEncoder(handle_unknown='ignore') inside pipeline",
+    "max_rows_cap": 5000,
+    "actual_rows_after_sampling": 569,
+    "sampled_for_compute_budget": false
+  },
+  "primary_metric": "balanced_accuracy",
+  "metric_direction": "higher_is_better",
+  "control_experiment_id": "linear_scaled",
+  "candidate_experiments": [
+    {
+      "experiment_id": "linear_unscaled",
+      "hypothesis_id": "H_SCALE",
+      "config_name": "linear_unscaled",
+      "reason": "Dataset has 30 numeric features; test whether omitting scaling changes linear-model utility.",
+      "requires_training": true
+    },
+    {
+      "experiment_id": "feature_select_linear",
+      "hypothesis_id": "H_FEATURE_SELECTION",
+      "config_name": "feature_select_linear",
+      "reason": "Dataset has 30 predictors; test whether selecting half the transformed features preserves/improves utility.",
+      "requires_training": true
+    },
+    {
+      "experiment_id": "random_forest",
+      "hypothesis_id": "H_NONLINEAR",
+      "config_name": "random_forest",
+      "reason": "Test whether a nonlinear bagged tree model improves utility over the scaled linear control.",
+      "requires_training": true
+    },
+    {
+      "experiment_id": "extra_trees",
+      "hypothesis_id": "H_EXTRA_TREES",
+      "config_name": "extra_trees",
+      "reason": "Test an extremely randomized tree ensemble against the same control and splits.",
+      "requires_training": true
+    },
+    {
+      "experiment_id": "linear_balanced",
+      "hypothesis_id": "H_CLASS_BALANCE",
+      "config_name": "linear_balanced",
+      "reason": "Observed minority/majority ratio=0.594; test whether class weighting improves balanced accuracy.",
+      "requires_training": true
+    }
+  ],
+  "selection_budget_max_treatments": 5,
+  "cv": {
+    "design": "repeated_stratified_kfold",
+    "n_splits_per_repeat": 5,
+    "n_repeats": 3,
+    "n_score_pairs": 15,
+    "seed": 42,
+    "shared_splits_for_all_models": true
+  },
+  "minimum_meaningful_effect": 0.02,
+  "selection_policy": "uncertainty_entropy heuristic + optional frozen five-checkpoint GGT affinity; no formal EIG claim",
+  "multiple_comparison_correction": "Benjamini-Hochberg across available treatment p-values; still exploratory because CV folds are dependent",
+  "power_analysis_status": "NOT_RUN_FOR_CONFIRMATORY_CLAIM; this run is a pilot workflow, not a powered scientific result",
+  "ggt_ranker_requested": false,
+  "ggt_ranker_checkpoint_paths": {},
+  "external_llm_used": false,
+  "llm_calls": 0,
+  "gGT_retrained": false,
+  "confirmatory_claim_allowed": false,
+  "interpretation_limit": "Exploratory workflow demonstration. Independent dataset-level confirmation/replication is required for scientific claims.",
+  "protocol_sha256": "b3f459e86033284fb2893f5f9ed453226ffe2fa7ad2e7758d7a46dea9e8eefb4"
+}
